@@ -387,7 +387,8 @@ function segment(d0,maxN,removeBg){
     const edge=[];for(let x=0;x<w;x++)edge.push(x,(h-1)*w+x);for(let y=0;y<h;y++)edge.push(y*w,y*w+w-1);
     const bins=new Map();for(const i of edge){const q=(px[i*4]>>4)<<8|(px[i*4+1]>>4)<<4|px[i*4+2]>>4;bins.set(q,(bins.get(q)||0)+1);}
     const top=[...bins].sort((a,b)=>b[1]-a[1])[0][0],c=lab((top>>8)*17,(top>>4&15)*17,(top&15)*17),near=i=>d2(labAt(i),c)<144;
-    if(edge.filter(near).length>edge.length*0.6){bg=c;const st=[];const push=i=>{if(out[i]===NONE&&near(i)){out[i]=BG;st.push(i);}};edge.forEach(push);while(st.length){const i=st.pop(),x=i%w;if(x)push(i-1);if(x<w-1)push(i+1);if(i>=w)push(i-w);if(i<N-w)push(i+w);}}
+    if(edge.filter(near).length>edge.length*0.6){bg=c;const st=[];const push=i=>{if(out[i]===NONE&&near(i)){out[i]=BG;st.push(i);}};edge.forEach(push);while(st.length){const i=st.pop(),x=i%w;if(x)push(i-1);if(x<w-1)push(i+1);if(i>=w)push(i-w);if(i<N-w)push(i+w);}
+      let left=0;for(let i=0;i<N;i++)if(out[i]===NONE)left++;if(left<N*0.005){out.fill(NONE);bg=null;}} // image pleine : ce n'était pas un fond
   }
   // Pixels « francs » : loin d'un bord, donc sans mélange dû à l'anticrénelage.
   const flat=new Uint8Array(N),T=Math.max(10,24/k),df=(i,j)=>Math.max(Math.abs(px[i*4]-px[j*4]),Math.abs(px[i*4+1]-px[j*4+1]),Math.abs(px[i*4+2]-px[j*4+2]))<T;
